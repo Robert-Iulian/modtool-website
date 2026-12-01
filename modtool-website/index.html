@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="application-name" content="Mod Tool">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mod Tool is a Windows modding toolkit for CDFILES archives, ARC models and animations, HDR / RAW audio, and LDA text.">
+    <meta name="theme-color" content="#111111">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Mod Tool — Modding Toolkit</title>
+    <link rel="icon" type="image/svg+xml" href="assets/branding/modtool-icon.svg?v=2">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+      <symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></symbol>
+      <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 7h10c2.1 0 3.5 1.5 3.8 3.5l.9 6c.4 2.7-2.4 4-4.1 2.2L15 16H9l-2.6 2.7c-1.7 1.8-4.5.5-4.1-2.2l.9-6C3.5 8.5 4.9 7 7 7Z"/><path d="M6.5 10.5v5m-2.5-2.5h5"/><circle cx="16" cy="11.5" r=".8" fill="currentColor" stroke="none"/><circle cx="18.5" cy="14" r=".8" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-2.6c3.3-.4 6.7-1.6 6.7-7.1A5.5 5.5 0 0 0 19.2 4a5 5 0 0 0-.1-3s-1.3-.4-4.2 1.6a14.4 14.4 0 0 0-7.6 0C4.4.6 3.1 1 3.1 1A5 5 0 0 0 3 4a5.5 5.5 0 0 0-1.5 4.3c0 5.5 3.4 6.7 6.7 7.1A3.5 3.5 0 0 0 7.2 18v4" transform="translate(1 1) scale(.9)"/></symbol>
+      <!-- Tool geometry matches the desktop application's vector icons. -->
+      <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="site-header-inner page-width">
+        <a class="brand" href="#" aria-label="Mod Tool home"><img class="brand-symbol" src="assets/branding/modtool-symbol.svg?v=2" alt="" width="28" height="28"><img class="brand-wordmark" src="assets/branding/modtool-wordmark.svg?v=2" alt="" width="126" height="34"></a>
+        <nav aria-label="Main navigation"><a href="#toolkit">Tools</a><a href="#download">Download</a><a href="#licensing">Licenses</a></nav>
+      </div>
+    </header>
+
+    <main id="main" class="page-width">
+      <section class="hero" aria-labelledby="hero-title">
+        <canvas id="plasma-wave" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-content">
+          <h1 id="hero-title">A Modding Toolkit</h1>
+          <p class="hero-game">for Street Racing Syndicate</p>
+          <p class="hero-description">Extract archives and convert models, animations, audio and text.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></a><a class="button button-secondary repository-link" href="#" title="GitHub repository coming soon"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></div>
+          <div class="platform-note"><span class="platform-item"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> Windows</span></div>
+        </div>
+      </section>
+
+      <section class="tools-section" id="toolkit" aria-label="Tools">
+        <div class="table-wrap">
+          <table class="formats-table">
+            <caption class="visually-hidden">Mod Tool tools and supported formats</caption>
+            <thead><tr><th scope="col">Tool</th><th scope="col" class="format-direction"><span class="visually-hidden">Input direction</span></th><th scope="col">Input</th><th scope="col" class="format-direction"><span class="visually-hidden">Conversion</span></th><th scope="col">Output</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="tool-name"><svg class="icon" aria-hidden="true"><use href="assets/icons/app-icons.svg#archive"/></svg> Extract CDFILES</span></th><td class="format-direction format-incoming"><svg class="icon input-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td class="format-source">CDFILES</td><td class="format-direction"><svg class="icon format-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td>Files</td></tr>
+              <tr><th scope="row"><span class="tool-name"><svg class="icon" aria-hidden="true"><use href="assets/icons/app-icons.svg#cube"/></svg> ARC models</span></th><td class="format-direction format-incoming"><svg class="icon input-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td class="format-source">ARC</td><td class="format-direction"><svg class="icon format-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td>glTF</td></tr>
+              <tr><th scope="row"><span class="tool-name"><svg class="icon" aria-hidden="true"><use href="assets/icons/app-icons.svg#animation"/></svg> ARC animations</span></th><td class="format-direction format-incoming"><svg class="icon input-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td class="format-source">ARC + model</td><td class="format-direction"><svg class="icon format-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td>Animations</td></tr>
+              <tr><th scope="row"><span class="tool-name"><svg class="icon" aria-hidden="true"><use href="assets/icons/app-icons.svg#audio"/></svg> HDR / RAW audio</span></th><td class="format-direction format-incoming"><svg class="icon input-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td class="format-source">HDR + RAW</td><td class="format-direction"><svg class="icon format-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td>WAV</td></tr>
+              <tr><th scope="row"><span class="tool-name"><svg class="icon" aria-hidden="true"><use href="assets/icons/app-icons.svg#text"/></svg> LDA text</span></th><td class="format-direction format-incoming"><svg class="icon input-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td class="format-source">LDA</td><td class="format-direction"><svg class="icon format-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></td><td>TXT</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="workflow-section" id="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">Three simple steps</h2>
+        <ol class="workflow-steps">
+          <li class="workflow-step">
+            <div class="workflow-track" aria-hidden="true"><span class="workflow-icon"><svg class="icon"><use href="assets/icons/app-icons.svg#archive"/></svg></span><span class="workflow-connector"></span></div>
+            <h3>Extract</h3>
+            <p>Unpack CDFILES archives to access the original assets.</p>
+          </li>
+          <li class="workflow-step">
+            <div class="workflow-track" aria-hidden="true"><span class="workflow-icon"><svg class="icon"><use href="#i-convert"/></svg></span><span class="workflow-connector"></span></div>
+            <h3>Convert</h3>
+            <p>Convert your assets into formats you can work with.</p>
+          </li>
+          <li class="workflow-step">
+            <div class="workflow-track" aria-hidden="true"><span class="workflow-icon"><svg class="icon"><use href="#i-gamepad"/></svg></span></div>
+            <h3>Back in game</h3>
+            <p>Edit the assets, then return them with your game's modding tools.</p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="details">
+        <section id="download" aria-labelledby="download-title">
+          <h2 id="download-title">Download</h2>
+          <div class="download-row">
+            <p class="section-description">Latest release on GitHub.</p>
+            <a class="button button-primary download-link" href="#" aria-label="Download for Windows on GitHub" title="Windows release link coming soon"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg><span>Download for Windows</span></a>
+          </div>
+          <p class="download-note">Free &amp; open source.</p>
+        </section>
+        <section id="licensing" aria-labelledby="license-title">
+          <h2 id="license-title">Licenses</h2>
+          <div class="license-links">
+            <a class="license-link" href="credits.html"><span>Credits</span><svg class="icon small" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width"><div class="footer-identity"><a class="footer-brand" href="#" aria-label="Mod Tool, back to top"><img class="brand-symbol" src="assets/branding/modtool-symbol.svg?v=2" alt="" width="22.4" height="22.4"><img class="brand-wordmark" src="assets/branding/modtool-wordmark.svg?v=2" alt="" width="100.8" height="27.2"></a><span class="footer-credit">Made by Knijz</span></div><span class="footer-copyright">© <span id="copyright-year">2026</span> Mod Tool</span><a class="repository-link" href="#">GitHub <svg class="icon small" aria-hidden="true"><use href="#i-diagonal"/></svg></a></div>
+    </footer>
+  </body>
+</html>
