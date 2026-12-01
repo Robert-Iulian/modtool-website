@@ -27,6 +27,10 @@ Controls without a real destination use `href="#"` placeholders until the releva
 
 Mod Tool is available for Windows. The Windows download button uses `releaseUrl` when available and otherwise links to `#`.
 
+## Home address
+
+The main page is `home.html`. The default `index.html` opens it automatically, so the browser address ends in `/home.html`. The tab title remains Mod Tool. Credits navigation links directly to the named home page. Both files use relative paths and work in any hosting subdirectory.
+
 ## GitHub Pages
 
 Upload these source files to the repository, preserving their structure. In the repository's **Settings → Pages**, choose **Deploy from a branch**, select the branch, and use the root directory. All asset paths are relative, so project subdirectories are supported.
