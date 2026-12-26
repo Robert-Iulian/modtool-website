@@ -37,6 +37,26 @@
   activateLinks(".repository-link", repositoryUrl);
   activateLinks(".download-link", releaseUrl);
 
+  // Total downloads across every published release. Stays hidden if GitHub is unavailable.
+  async function showDownloadCount() {
+    const item = document.getElementById("download-count");
+    const repository = config.downloadsRepository;
+    if (!item || !/^[\w-]+\/[\w.-]+$/.test(repository || "")) return;
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repository}/releases?per_page=100`);
+      if (!response.ok) return;
+      const releases = await response.json();
+      const total = releases
+        .flatMap((release) => release.assets)
+        .reduce((sum, asset) => sum + asset.download_count, 0);
+      item.querySelector("span").textContent = `${total.toLocaleString("en-US")} ${total === 1 ? "download" : "downloads"}`;
+      item.hidden = false;
+    } catch {
+      // The count is optional; the download buttons work without it.
+    }
+  }
+  showDownloadCount();
+
   const header = document.querySelector(".site-header");
   if (header) {
     const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);

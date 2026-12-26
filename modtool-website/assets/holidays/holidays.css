@@ -1,0 +1,140 @@
+/* The theme button and its menu, then the holiday decorations. All added by holidays.js. */
+.theme-picker { position: relative; }
+.theme-toggle, .theme-menu button { border: 0; background: none; color: var(--secondary); cursor: pointer; transition: background .18s, color .18s; }
+.theme-toggle { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 6px; }
+.theme-toggle .icon { width: 20px; height: 20px; }
+.theme-toggle:hover, .theme-toggle[aria-expanded="true"] { background: var(--surface-raised); color: var(--white); }
+.theme-toggle:focus-visible, .theme-menu button:focus-visible { outline: 2px solid var(--white); outline-offset: -2px; }
+.theme-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 204px; max-height: calc(100vh - var(--header-height) - 16px); padding: 6px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-inset); box-shadow: 0 14px 34px rgba(0, 0, 0, .55); }
+.theme-menu[hidden] { display: none; }
+.theme-menu button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 40px; padding: 7px 10px; border-radius: 6px; font-size: 14px; line-height: 1.3; text-align: left; }
+.theme-menu button:hover { background: var(--border); color: var(--white); }
+.theme-menu button[aria-pressed="true"] { color: var(--white); font-weight: 600; }
+.theme-menu button[aria-pressed="true"]::after { content: ""; width: 5px; height: 9px; margin: -3px 4px 0 auto; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.theme-menu small { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.theme-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 22px; }
+.theme-icon img { display: block; object-fit: contain; }
+@media (max-width: 480px) { .theme-toggle { width: 34px; height: 44px; } .theme-menu button { min-height: 44px; } }
+
+.is-holiday { --wordmark: 126px; --mascot: 108px; --car: 112px; --spin: 3960deg; }
+.holiday-lights { position: absolute; z-index: 5; top: var(--header-height); left: 0; width: 100%; height: 72px; pointer-events: none; }
+
+/*
+ * The logo decoration scales with the wordmark. Each holiday places it on a letter:
+ * --x is its center along the wordmark, --y its bottom edge above the middle line.
+ */
+.is-holiday .site-header .brand { position: relative; isolation: isolate; }
+.is-holiday .site-header .brand::before { content: ""; position: absolute; z-index: var(--layer, 1); left: calc(100% + var(--wordmark) * (var(--x) - 1 - var(--size) / 2)); bottom: calc(50% + var(--wordmark) * var(--y)); width: calc(var(--wordmark) * var(--size)); aspect-ratio: 32 / 26; background: var(--hat) center / contain no-repeat; transform: rotate(var(--tilt)); transform-origin: 50% 85%; pointer-events: none; }
+.is-christmas { --hat: url("christmas/hat.svg"); --x: .957; --y: .024; --size: .17; --tilt: 46deg; }
+.is-newyear { --hat: url("newyear/hat.svg"); --x: .25; --y: .054; --size: .18; --tilt: 10deg; }
+.is-valentine { --hat: url("valentine/hat.svg"); --x: .985; --y: -.03; --size: .14; --tilt: 14deg; }
+.is-martisor { --hat: url("martisor/hat.svg"); --x: .03; --y: .005; --size: .17; --tilt: -6deg; }
+.is-easter { --hat: url("easter/hat.svg"); --x: .25; --y: .06; --size: .165; --tilt: 9deg; --layer: -1; }
+.is-halloween { --hat: url("halloween/hat.svg"); --x: .69; --y: .066; --size: .175; --tilt: 9deg; }
+
+.is-holiday .tools-section, .is-holiday .details > section { position: relative; }
+.holiday-car img, .holiday-mascot img, .holiday-prop img { display: block; width: 100%; height: auto; }
+.holiday-car { container-type: inline-size; position: absolute; bottom: 100%; left: 0; width: 100%; padding-top: 34px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.car-drive { position: relative; width: var(--car); margin-left: 72%; }
+.car { position: relative; }
+.car[hidden] { display: none; }
+.car-chassis { position: relative; transform-origin: 50% 100%; }
+.wheel { position: absolute; aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+.wheel img { position: absolute; max-width: none; }
+.car-beam { position: absolute; top: 48%; left: 95%; width: 62%; height: 50%; background: linear-gradient(90deg, rgba(255, 236, 170, .5), rgba(255, 236, 170, 0)); clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 48%); }
+.car-smoke { position: absolute; bottom: 0; left: 4%; opacity: 0; }
+.puff { position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle, rgba(225, 230, 240, .75), rgba(225, 230, 240, 0) 70%); }
+
+.holiday-mascot, .holiday-prop { position: absolute; right: 26px; bottom: 0; transform-origin: 50% 100%; }
+.holiday-mascot { width: var(--mascot); }
+.mascot-figure { position: relative; width: max-content; height: calc(var(--mascot) * 1.22); margin-inline: auto; transform-origin: 50% 100%; }
+.holiday-mascot .mascot-figure img { width: auto; height: 100%; }
+.mascot-stage, .prop-stage, .prop-lift { transform-origin: 50% 100%; }
+.mascot-says { position: absolute; z-index: 1; right: 0; bottom: calc(100% + 7px); padding: 3px 10px; border-radius: 10px 10px 2px 10px; background: #fff; color: #111; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; opacity: 0; pointer-events: none; transform-origin: 100% 100%; }
+.prop-glow { position: absolute; inset: -30% -25% -10%; background: radial-gradient(ellipse at 50% 70%, rgba(255, 206, 92, .5), rgba(255, 206, 92, 0) 65%); opacity: 0; pointer-events: none; }
+.holiday-toy { cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; user-select: none; }
+.snowman-head, .snowman-arm { position: absolute; inset: 0; }
+.snowman-arm { transform-origin: 13.2% 53.75%; }
+.mascot-figure > img { position: relative; }
+.eyelid { position: absolute; border-radius: 50%; box-shadow: inset 0 -1.5px 0 #2a2024; opacity: 0; }
+.car-honk { position: absolute; z-index: 1; top: -22px; left: 34%; padding: 1px 7px; border-radius: 8px; background: #fff; color: #111; font-size: 10px; font-weight: 700; line-height: 1.5; white-space: nowrap; opacity: 0; }
+.holiday-prop { width: 104px; }
+.holiday-fireworks { position: fixed; z-index: -1; top: 0; left: 0; width: 100%; height: 100vh; pointer-events: none; }
+
+@media (max-width: 650px) {
+  .is-holiday { --wordmark: 111.2px; --mascot: 78px; --car: 88px; --spin: 1690deg; }
+  .holiday-mascot { right: 14px; }
+  .holiday-prop { right: 22px; width: 78px; }
+  .is-holiday .details > #licensing { padding-bottom: 72px; }
+}
+@media (max-width: 480px) { .is-holiday { --wordmark: 96px; } }
+@media (max-width: 370px) { .is-holiday { --mascot: 46px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* These four share one 16s timeline: arrive, brake, wait, spin the wheels, launch. */
+  .car-drive { margin-left: 0; animation: car-drive 16s linear infinite; }
+  .wheel { animation: car-wheels 16s linear infinite; }
+  .car-chassis { animation: car-chassis 16s ease-in-out infinite; }
+  .car-smoke { animation: car-smoke 16s linear infinite; }
+  .puff { animation: car-puff .9s ease-out infinite; }
+  .puff:nth-child(2) { animation-delay: -.3s; }
+  .puff:nth-child(3) { animation-delay: -.6s; }
+  .mascot-figure { animation: mascot-breathe 2.4s ease-in-out infinite alternate; }
+  .eyelid { animation: mascot-blink 4.7s linear infinite; }
+  /* Transitions, unlike animations, ease back when the mouse leaves. */
+  .mascot-says { transform: translateY(8px) scale(.5); transition: opacity .2s, transform .4s cubic-bezier(.3, 1.7, .5, 1); }
+  .prop-lift, .prop-glow { transition: transform .6s cubic-bezier(.3, 1.6, .5, 1), opacity .5s; }
+  .car { transform-origin: 21% 100%; transition: rotate .5s cubic-bezier(.3, 1.5, .5, 1); }
+  .is-holiday .site-header .brand::before { transition: translate .45s cubic-bezier(.3, 2.2, .5, 1), rotate .45s cubic-bezier(.3, 2.2, .5, 1); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .holiday-mascot:hover .mascot-says { opacity: 1; transform: none; }
+  .holiday-prop:hover .prop-lift { transform: translateY(-14%) rotate(-3deg); }
+  .holiday-prop:hover .prop-glow { opacity: 1; }
+  /* A wheelie, balanced on the rear wheel. */
+  .car-drive { pointer-events: auto; }
+  .car-drive:hover .car { rotate: -16deg; }
+  .is-holiday .site-header .brand:hover::before { translate: 0 -22%; rotate: 12deg; }
+  /* This hat hangs from the L, so it only swings. */
+  .is-christmas .site-header .brand:hover::before { translate: none; rotate: 14deg; }
+}
+@media (max-width: 370px) { .mascot-says { display: none; } }
+
+@keyframes car-drive {
+  0% { transform: translateX(-160%); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  32%, 50% { transform: translateX(calc(50cqw - 50%)); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  68%, 100% { transform: translateX(calc(100cqw + 40px)); }
+}
+@keyframes car-wheels {
+  0% { transform: rotate(0); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  32%, 44% { transform: rotate(var(--spin)); animation-timing-function: cubic-bezier(.5, 0, .9, .8); }
+  68%, 100% { transform: rotate(calc(var(--spin) * 2.5)); }
+}
+@keyframes car-chassis {
+  0%, 22% { transform: none; }
+  28% { transform: rotate(1.2deg); }
+  33%, 44% { transform: none; }
+  36%, 40% { transform: translateY(-.6px); }
+  38%, 42% { transform: translateY(.4px); }
+  50%, 58% { transform: rotate(-2deg); }
+  68%, 100% { transform: none; }
+}
+@keyframes car-smoke {
+  0%, 30% { opacity: .35; }
+  43% { opacity: .5; }
+  47%, 56% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+@keyframes car-puff {
+  from { transform: scale(.6); opacity: 1; }
+  to { transform: translate(-26px, -9px) scale(2.3); opacity: 0; }
+}
+@keyframes mascot-breathe {
+  from { transform: none; }
+  to { transform: scale(1.012, 1.022); }
+}
+@keyframes mascot-blink {
+  0%, 93%, 100% { opacity: 0; }
+  94.5%, 97.5% { opacity: 1; }
+}

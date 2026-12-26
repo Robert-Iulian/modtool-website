@@ -14,6 +14,27 @@ The header and footer use `assets/branding/modtool-symbol.svg` and `assets/brand
 
 The hero has a native canvas plasma-wave animation. It runs at up to 30 frames per second, pauses when offscreen or in a hidden tab, and displays a still wave when reduced motion is enabled. It requires no external assets or libraries.
 
+The Christmas theme has a light snowfall drawn by `snow.js`; other holidays use their own falling shapes. Flakes are pushed aside by the mouse or a finger. It never blocks clicks, pauses in a hidden tab, and is turned off when reduced motion is enabled. To remove it, delete the `snow.js` script tag from `home.html` and `credits.html`.
+
+### Holidays
+
+`assets/holidays/` decorates the site by itself, using the visitor's date. Outside these periods the site is plain, without snow:
+
+| Name | When |
+| --- | --- |
+| `christmas` | 1–28 December |
+| `newyear` | 29 December – 7 January |
+| `valentine` | 7–15 February |
+| `martisor` | 24 February – 9 March |
+| `easter` | Two weeks before Orthodox Easter to two days after (calculated each year) |
+| `halloween` | 17 October – 1 November |
+
+The palette button in the navigation lets visitors choose a theme, or `Simple` for none. Their choice is kept in the browser (`localStorage`) and wins over the calendar until they pick `Automatic` again.
+
+Each holiday has its own string of lights, falling shapes, logo hat, car, mascot and an object in the Licenses panel. Christmas has three cars that take turns, and on New Year fireworks fill the page, with only a little confetti. The lights swing when the mouse passes, the mascot talks, the object in Licenses floats and the car does a wheelie. Clicking has its own surprises: ornaments pop and send a wave along the wire, the car honks, the mascot does its own trick, the object bursts and, on New Year, a rocket flies to the mouse. Otherwise the mascots are calm: they only blink and breathe. With reduced motion everything stays still.
+
+Preview one with `home.html?holiday=halloween`. In `config.js`, `holiday` sets the theme for visitors who have not chosen one: a name, `"none"` or `"auto"`. Dates and colors are at the top of `holidays.js`; pictures (AI-generated) are in a folder per holiday.
+
 The separate `credits.html` page is a simple text list of the application's documented research and technologies: Technyx by PredatorCZ, Blender's navigation reference, Microsoft .NET / WPF and format documentation, NVorbis, OggVorbisEncoder, Khronos glTF, and Xiph.Org Ogg. It is linked from the Credits row in the Licenses panel, with a link back to the home page. These acknowledgments do not replace the application's third-party license notices. The website itself uses only native HTML, CSS and JavaScript.
 
 ## Public links
@@ -22,6 +43,7 @@ Add the public GitHub URLs to `window.MODTOOL_CONFIG` in `config.js` when ready:
 
 - `repositoryUrl`: application repository.
 - `releaseUrl`: release or download page. If empty, the repository's latest release page is used.
+- `downloadsRepository`: `owner/name` of the repository whose release downloads are counted in the hero. The total covers all release files; the count stays hidden if GitHub is unavailable.
 
 Controls without a real destination use `href="#"` placeholders until the relevant links are supplied. No software license is assumed or granted by this website. License notices must reflect the application's actual dependencies.
 
@@ -37,7 +59,7 @@ Upload these source files to the repository, preserving their structure. In the 
 
 ## Files and privacy
 
-The website has no backend, external libraries, external fonts, analytics, cookies, browser storage, or network requests initiated by JavaScript. The configuration contains only empty public-link fields. No screenshot, local path, machine address, account details, or application files are included.
+The website has no backend, external libraries, external fonts, analytics, or cookies. The only thing kept in the browser is the theme a visitor picks (`modtool-theme` in `localStorage`); it is never sent anywhere. The home page makes one JavaScript request, to the public GitHub API, for the download count. The configuration contains only public links and the public repository name. No screenshot, local path, machine address, account details, or application files are included.
 
 Publish only the website files in this folder. Preview screenshots, historical backups, application binaries, debug symbols, and temporary files have been removed. `.gitignore` excludes these files alongside common credentials, personal settings, editor files, and generated artifacts. Review any new files before publishing.
 
