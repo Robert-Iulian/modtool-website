@@ -6,7 +6,7 @@ import path from "node:path";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const port = Number(process.env.PORT) || 5500;
-const publicFiles = new Set(["index.html", "home.html", "credits.html", "styles.css", "app.js", "snow.js", "config.js"]);
+const publicFiles = new Set(["index.html", "home.html", "credits.html", "styles.css", "app.js", "snow.js", "config.js", "languages.js"]);
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",

@@ -49,7 +49,8 @@
       const total = releases
         .flatMap((release) => release.assets)
         .reduce((sum, asset) => sum + asset.download_count, 0);
-      item.querySelector("span").textContent = `${total.toLocaleString("en-US")} ${total === 1 ? "download" : "downloads"}`;
+      item.querySelector("span").dataset.total = total;
+      window.MODTOOL_TRANSLATE?.(item);
       item.hidden = false;
     } catch {
       // The count is optional; the download buttons work without it.

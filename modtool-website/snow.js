@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  // holidays.js decides the theme; the plain site has nothing falling.
+  // holidays.js decides the theme; the plain site has no effects.
   if (!document.documentElement.classList.contains("is-holiday")) return;
 
   const canvas = document.createElement("canvas");
@@ -35,7 +35,7 @@
   spriteContext.fillStyle = glow;
   spriteContext.fillRect(0, 0, 32, 32);
 
-  // holidays.js can replace the snow with other shapes: fewer, larger and tumbling.
+  // Only Christmas has snow. The other holidays give their own shapes, used just for clicks.
   const shapes = window.MODTOOL_PARTICLES;
   const sprites = shapes || [sprite];
 
@@ -45,10 +45,8 @@
     return {
       x: Math.random() * width,
       y: Math.random() * height,
-      sprite: sprites[Math.floor(Math.random() * sprites.length)],
-      spin: shapes ? (Math.random() - 0.5) * 2.4 : 0,
-      radius: shapes ? 3.5 + depth * 4.5 : 1.2 + depth * 2.8,
-      alpha: shapes ? 0.45 + depth * 0.45 : 0.25 + depth * 0.5,
+      radius: 1.2 + depth * 2.8,
+      alpha: 0.25 + depth * 0.5,
       speed: 18 + depth * 38,
       drift: 3 + depth * 7,
       sway: 6 + Math.random() * 12,
@@ -64,11 +62,7 @@
     for (const flake of flakes) {
       const x = flake.x + Math.sin(seconds * flake.swaySpeed + flake.phase) * flake.sway;
       context.globalAlpha = flake.alpha;
-      context.save();
-      context.translate(x, flake.y);
-      context.rotate(flake.phase + seconds * flake.spin);
-      context.drawImage(flake.sprite, -flake.radius, -flake.radius, flake.radius * 2, flake.radius * 2);
-      context.restore();
+      context.drawImage(sprite, x - flake.radius, flake.y - flake.radius, flake.radius * 2, flake.radius * 2);
     }
     for (const spark of sparks) {
       context.save();
@@ -99,6 +93,7 @@
       });
     }
     sparks = sparks.slice(-300);
+    if (!frame) sync();
   }
   window.MODTOOL_BURST = burst;
 
@@ -165,11 +160,13 @@
     }
     sparks = sparks.filter((spark) => spark.age < spark.life);
     draw(now / 1000);
-    frame = requestAnimationFrame(animate);
+    // With nothing on the screen it rests until the next click.
+    frame = flakes.length || sparks.length ? requestAnimationFrame(animate) : 0;
   }
 
   function sync() {
     cancelAnimationFrame(frame);
+    frame = 0;
     previous = 0;
     if (motion.matches) context.clearRect(0, 0, width, height);
     else if (!document.hidden) frame = requestAnimationFrame(animate);
@@ -189,10 +186,7 @@
       flake.x *= width / (oldWidth || width);
       flake.y *= height / (oldHeight || height);
     }
-    const limit = window.MODTOOL_PARTICLE_LIMIT || 90;
-    const count = shapes
-      ? Math.min(limit, Math.round((width * height * limit) / 990000))
-      : Math.min(260, Math.round((width * height) / 4500));
+    const count = shapes ? 0 : Math.min(260, Math.round((width * height) / 4500));
     flakes.length = Math.min(flakes.length, count);
     while (flakes.length < count) flakes.push(createFlake());
     if (!motion.matches) draw(performance.now() / 1000);
