@@ -28,6 +28,8 @@ html.is-holiday { scroll-padding-top: calc(var(--header-height) + 52px); }
 .holiday-car img, .holiday-mascot img, .holiday-prop img { display: block; width: 100%; height: auto; }
 .holiday-car { container-type: inline-size; position: absolute; bottom: 100%; left: 0; width: 100%; padding-top: 34px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .car-drive { position: relative; width: var(--car); margin-left: 72%; }
+/* Only the box of the car reacts to the mouse, not its smoke, spray, lights or tilted picture. */
+.car-drive > * { pointer-events: none; }
 .car { position: relative; }
 .car[hidden] { display: none; }
 .car-chassis { position: relative; transform-origin: 50% 100%; }
@@ -97,8 +99,7 @@ html.is-holiday { scroll-padding-top: calc(var(--header-height) + 52px); }
   .holiday-prop:hover .prop-lift { transform: translateY(-14%) rotate(-3deg); }
   .holiday-prop:hover .prop-glow { opacity: 1; }
   /* A wheelie, balanced on the rear wheel. */
-  .car-drive { pointer-events: auto; }
-  .car-drive:hover .car { rotate: -16deg; }
+  .car-drive.is-hovered .car { rotate: -16deg; }
   .is-holiday .site-header .brand:hover::before { translate: 0 -22%; rotate: 12deg; }
   /* This hat hangs from the L, so it only swings. */
   .is-christmas .site-header .brand:hover::before { translate: none; rotate: 14deg; }

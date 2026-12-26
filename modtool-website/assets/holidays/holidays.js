@@ -558,7 +558,6 @@
         wheel(file, imageHeight, rear, y, radius), wheel(file, imageHeight, front, y, radius));
       const car = part("car", part("car-beam"), chassis);
       car.hidden = index > 0;
-      onTap(car, honk);
       return car;
     });
     const drive = part("car-drive",
@@ -566,8 +565,8 @@
     let current = 0;
 
     // Clicking a car: it hops, flashes its lights and honks.
-    function honk(event) {
-      const car = event.currentTarget;
+    function honk() {
+      const car = cars[current];
       if (motion.matches || car.dataset.busy) return;
       perform(car, "jump");
       car.querySelector(".car-beam").animate(
@@ -584,6 +583,26 @@
       ], { duration: 1300, easing: "ease-out" }).finished.finally(() => bubble.remove());
       burstFrom(car, 14);
     }
+
+    onTap(drive, honk);
+
+    // :hover stays on when the car drives away from a still mouse, so its position is checked too.
+    let mouse = null;
+    function followMouse() {
+      const box = drive.getBoundingClientRect();
+      const over = mouse !== null && mouse.x >= box.left && mouse.x <= box.right
+        && mouse.y >= box.top && mouse.y <= box.bottom;
+      drive.classList.toggle("is-hovered", over);
+      if (over) requestAnimationFrame(followMouse);
+      else mouse = null;
+    }
+    drive.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      const following = mouse !== null;
+      mouse = { x: event.clientX, y: event.clientY };
+      if (!following) followMouse();
+    });
+    drive.addEventListener("pointerleave", () => { mouse = null; });
 
     // Each trip starts outside the table, which hides the change of car.
     drive.addEventListener("animationiteration", (event) => {
